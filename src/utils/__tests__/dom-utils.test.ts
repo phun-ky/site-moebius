@@ -1,7 +1,7 @@
+import globalJsdom from 'global-jsdom';
+
 import assert from 'node:assert/strict';
 import { afterEach, before, describe, it, mock } from 'node:test';
-
-import globalJsdom from 'global-jsdom';
 
 import { TEST_COLOR_NAMES, installMoebius } from './helpers/moebius';
 
@@ -13,6 +13,7 @@ globalJsdom('<!doctype html><html><body><div id="app"></div></body></html>', {
 const { copy } = await import('../copy');
 const { getOptions } = await import('../get-options');
 const { hideLoading } = await import('../hide-loading');
+
 // Node's own CustomEvent is rejected by jsdom's dispatchEvent
 globalThis.CustomEvent = window.CustomEvent;
 
@@ -20,7 +21,6 @@ const { initMoebius, whenColorNamesLoaded } = await import('../init-moebius');
 const { onColorClick } = await import('../on-color-click');
 const { setOptions } = await import('../set-options');
 const { DEFAULT_OPTIONS } = await import('../../config/constants');
-
 const stubClipboard = () => {
   const writeText = mock.fn(async () => {});
 

@@ -18,6 +18,7 @@ describe('css export', () => {
 
     assert.match(
       out,
+      // eslint-disable-next-line @stylistic/max-len -- one regex, readable as the CSS it matches
       /^:root\{\n {2}--color-deepSea: #003f5c;\n {2}--color-orange: #ff9900;\n\}/
     );
     assert.match(out, /\.accents-deepSea \{\n {3}--color-orange: #ff9900;\n\}/);

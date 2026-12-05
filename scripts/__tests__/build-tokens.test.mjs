@@ -114,7 +114,7 @@ describe('cssValue', () => {
     );
     assert.equal(
       cssValue({ type: 'fontFamily', value: ['Segoe UI', 'sans-serif'] }),
-      `'Segoe UI', sans-serif`
+      "'Segoe UI', sans-serif"
     );
     assert.equal(
       cssValue({

@@ -1,8 +1,8 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-
 import chroma from 'chroma-js';
 import fc from 'fast-check';
+
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 
 import { camelCase } from '../camel-case';
 import { cx } from '../cx';

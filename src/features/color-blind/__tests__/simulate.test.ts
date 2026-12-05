@@ -1,7 +1,7 @@
+import fc from 'fast-check';
+
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-
-import fc from 'fast-check';
 
 import { colorBlindCheck } from '../color-blind-check';
 import { SIMULATIONS, simulate } from '../simulate';
@@ -90,7 +90,6 @@ const EXPECTED: Record<string, Record<string, string>> = {
     '#808080': '#808080'
   }
 };
-
 const hex = fc
   .tuple(
     fc.integer({ min: 0, max: 255 }),
