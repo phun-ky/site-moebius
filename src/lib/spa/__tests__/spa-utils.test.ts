@@ -1,7 +1,7 @@
+import globalJsdom from 'global-jsdom';
+
 import assert from 'node:assert/strict';
 import { describe, it, mock } from 'node:test';
-
-import globalJsdom from 'global-jsdom';
 
 globalJsdom('<!doctype html><html><body><div id="root"></div></body></html>', {
   url: 'https://moebius.wtf/'
@@ -21,7 +21,6 @@ const { setTitle } = await import('../utils/set-title');
 const { stringToHTML } = await import('../utils/string-to-html');
 const { updateNodes } = await import('../utils/update-nodes');
 const { waitFor } = await import('../utils/wait-for');
-
 const go = (path: string) => history.replaceState(null, '', path);
 
 describe('router matching', () => {

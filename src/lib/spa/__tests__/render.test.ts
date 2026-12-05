@@ -1,7 +1,7 @@
+import globalJsdom from 'global-jsdom';
+
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-
-import globalJsdom from 'global-jsdom';
 
 globalJsdom('<!doctype html><html><body><div id="app"></div></body></html>', {
   url: 'https://moebius.wtf/'
@@ -11,7 +11,6 @@ globalJsdom('<!doctype html><html><body><div id="app"></div></body></html>', {
 globalThis.CustomEvent = window.CustomEvent;
 
 const { init } = await import('..');
-
 const details = (name: string) =>
   ({
     page: { route: { name } },
@@ -21,11 +20,11 @@ const details = (name: string) =>
 describe('render', () => {
   it('keeps the newest page when an older render finishes last', async () => {
     let finishStart: (html: string) => void = () => {};
+
     const template = (page: { route: { name: string } }) =>
       page.route.name === 'Start'
         ? new Promise<string>((resolve) => (finishStart = resolve))
         : '<h1>About</h1>';
-
     // The start page waits, the visitor goes to the about page meanwhile
     const start = init(template, details('Start'));
 

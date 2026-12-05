@@ -1,8 +1,8 @@
+import { JSDOM } from 'jsdom';
+
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { describe, it } from 'node:test';
-
-import { JSDOM } from 'jsdom';
 
 import { NOT_FOUND, withPageHead } from '../build-routes.mjs';
 import { checkHead, pngSize } from '../check-metadata.mjs';

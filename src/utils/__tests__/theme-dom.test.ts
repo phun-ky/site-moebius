@@ -1,7 +1,7 @@
+import globalJsdom from 'global-jsdom';
+
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
-
-import globalJsdom from 'global-jsdom';
 
 globalJsdom(
   '<!doctype html><html><body><button class="ph darkmode-button"><svg><path></path></svg></button></body></html>',
@@ -19,6 +19,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 
 // A matchMedia whose result and change listeners the tests control
 let systemLight = false;
+
 const listeners: (() => void)[] = [];
 
 window.matchMedia = ((query: string) => ({
@@ -31,7 +32,6 @@ window.matchMedia = ((query: string) => ({
 })) as unknown as typeof window.matchMedia;
 
 const { THEME_STORAGE_KEY, initTheme, toggleTheme } = await import('../theme');
-
 const isLight = () =>
   document.documentElement.classList.contains('theme--light');
 

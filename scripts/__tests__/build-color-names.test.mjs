@@ -1,8 +1,8 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-
 import { colornames } from 'color-name-list';
 import fc from 'fast-check';
+
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 
 import { toColorNameMap } from '../build-color-names.mjs';
 

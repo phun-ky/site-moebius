@@ -1,8 +1,8 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-
 import { stringToObj } from 'diff-dom';
 import fc from 'fast-check';
+
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 
 import { escapeAttribute, escapeText } from '../escape';
 

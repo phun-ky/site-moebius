@@ -1,7 +1,7 @@
+import globalJsdom from 'global-jsdom';
+
 import assert from 'node:assert/strict';
 import { before, describe, it, mock } from 'node:test';
-
-import globalJsdom from 'global-jsdom';
 
 import { installMoebius } from '../../utils/__tests__/helpers/moebius';
 

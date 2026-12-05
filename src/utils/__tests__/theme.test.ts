@@ -1,9 +1,9 @@
+import fc from 'fast-check';
+
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { runInNewContext } from 'node:vm';
-
-import fc from 'fast-check';
 
 import { resolveTheme } from '../theme';
 
